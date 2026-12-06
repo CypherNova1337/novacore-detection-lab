@@ -40,4 +40,4 @@ Credentials, keys and the attacker scripts that do real damage (the encryptor an
 
 ## Contact
 
-Robert Pitts. [LinkedIn](https://www.linkedin.com/in/rpittssecurity) · [GitHub](https://github.com/CypherNova1337)
+CypherNova1337. [LinkedIn](https://www.linkedin.com/in/rpittssecurity) · [GitHub](https://github.com/CypherNova1337)
