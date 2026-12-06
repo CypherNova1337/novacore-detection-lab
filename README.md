@@ -34,10 +34,6 @@ Full build notes, network layout and the troubleshooting log are in [lab/](lab/)
 5. Write the incident report from the SIEM data, then check it against what really happened.
 6. Build detections for the gaps and replay without the attacker side knowing what changed.
 
-## What's not in here
-
-Credentials, keys and the attacker scripts that do real damage (the encryptor and the pivot script) stay private. The runbooks describe what they do.
-
 ## Contact
 
 CypherNova1337. [LinkedIn](https://www.linkedin.com/in/rpittssecurity) · [GitHub](https://github.com/CypherNova1337)
