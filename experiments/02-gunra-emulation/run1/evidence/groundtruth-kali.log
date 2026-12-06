@@ -1,0 +1,21 @@
+2026-12-06T18:58:03.596Z | preflight | kali | preflight reachability check
+2026-12-06T18:58:30.691Z | preflight | kali | preflight reachability check
+2026-12-06T18:59:00.557Z | preflight | kali | preflight reachability check
+2026-12-06T18:59:11.966Z | preflight | kali | preflight reachability check
+2026-12-06T18:59:18.003Z | preflight | kali | preflight reachability check
+2026-12-06T19:01:00.138Z | preflight | kali | preflight reachability check
+2026-12-06T19:01:46.986Z | T1190 initial-access | kali | SQLi auth bypass on Juice Shop /rest/user/login
+2026-12-06T19:01:47.337Z | T1190 initial-access | kali | admin JWT obtained (SQLi login succeeded, HTTP 200)
+2026-12-06T19:01:54.330Z | T1539 token-reuse / T1087 enum | kali | Decode JWT payload offline to read the admin MD5 hash
+2026-12-06T19:01:54.336Z | T1539 token-reuse / T1087 enum | kali | Authenticated read of /api/Users with stolen token
+2026-12-06T19:01:54.404Z | T1539 token-reuse / T1087 enum | kali | Authenticated read of /rest/user/authentication-details (sibling endpoint missed by the Exp1 single-path rule)
+2026-12-06T19:02:03.674Z | T1078.003/T1133 valid-account V1 | kali | SSH to itadmin@10.0.0.100 using the reused admin password
+2026-12-06T19:02:14.364Z | T1548 sudo-to-root V1 | kali | Escalate to root via sudo on V1
+2026-12-06T19:02:24.013Z | T1555/T1003 cred-from-store V1 | kali | Read /opt/accessctl config + key and decrypt vault.enc (root)
+2026-12-06T19:02:24.645Z | T1555/T1003 cred-from-store V1 | kali | backupsvc credential recovered from vault
+2026-12-06T19:02:32.603Z | T1083/T1049 discovery V1 | kali | File and network discovery on V1
+2026-12-06T19:03:02.337Z | T1136.001 create-account V1 | kali | Create persistent super-user forticloud-sync on V1
+2026-12-06T19:03:13.302Z | T1105 ingress-tool-transfer Kali->V1 | kali | scp pivot + crypto-sim to V1 (crosses pfSense VPN->LAN)
+2026-12-06T19:03:23.142Z | pivot-v2 | kali | Execute pivot on V1 -> V2 (lateral, account-manip, shadow, discovery, collection, C2, exfil, impact)
+2026-12-06T19:05:07.604Z | T1070.003/T1685 stealth V1 | kali | Clear history and truncate system logs on V1 (run LAST)
+2026-12-06T19:05:23.023Z | collect | kali | Collect V1-side ground truth to /home/cyphernova1337/Documents/HomeLab/gunru/run1

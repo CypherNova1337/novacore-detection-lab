@@ -1,0 +1,18 @@
+2026-12-06T19:03:23.490Z | T1105 tool-transfer | v1 | install sshpass on V1 (pivot tooling)
+2026-12-06T19:04:14.058Z | T1021.004 lateral-ssh V1->V2 | v1 | SSH from V1 to backupsvc@10.0.0.101 (source IP = V1, internal; no pfSense log)
+2026-12-06T19:04:15.458Z | T1098 account-manip V2 | v1 | Clear forced password change on svc_legacy, set attacker password
+2026-12-06T19:04:16.319Z | T1003.008 shadow-read V2 | v1 | Read /etc/shadow on V2
+2026-12-06T19:04:16.776Z | T1083/T1049 discovery V2 | v1 | File and network discovery on V2
+2026-12-06T19:04:17.165Z | T1105 ingress-tool-transfer V1<-Kali | v1 | Download tunneler stub from Kali:8000 (crosses pfSense)
+2026-12-06T19:04:17.621Z | T1105 ingress-tool-transfer V1<-Kali | v1 | tunneler pulled
+2026-12-06T19:04:17.721Z | T1572 c2-beacon V1->Kali | v1 | Beacon to Kali:2222 x5 (C2 stand-in, crosses pfSense)
+2026-12-06T19:04:27.895Z | T1572 c2-beacon V1->Kali | v1 | beacon sequence done
+2026-12-06T19:04:27.897Z | T1005/T1560 collection V2 | v1 | Stage and archive /srv/records on V2
+2026-12-06T19:04:36.165Z | T1048 exfil-ftp V2->Kali | v1 | FTP upload of archive to Kali:2121 (crosses pfSense)
+2026-12-06T19:04:41.045Z | T1567 exfil-https V2->Kali | v1 | Upload archive to Kali:8443 (plaintext stand-in, crosses pfSense)
+2026-12-06T19:04:41.363Z | T1105 tool-transfer V1->V2 | v1 | Push crypto-sim to V2
+2026-12-06T19:04:41.701Z | T1490 inhibit-recovery V2 | v1 | Delete /srv/backups on V2
+2026-12-06T19:04:42.157Z | T1486/T1657 encrypt+note V2 | v1 | Run reversible encryptor over /srv/records on V2 (drops R3ADM3.txt)
+2026-12-06T19:04:52.946Z | T1070.003 clear-history V2 | v1 | Clear shell history on V2 (builtins + file)
+2026-12-06T19:04:53.912Z | T1685 clear-logs V2 | v1 | Truncate system logs on V2 (run after everything else)
+2026-12-06T19:04:54.322Z | pivot | v1 | pivot complete; V1 ground truth at /tmp/.gt-v1.log

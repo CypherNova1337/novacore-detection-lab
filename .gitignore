@@ -1,0 +1,20 @@
+# secrets and keys
+*.key
+*.pem
+*.enc
+creds*
+.env
+wg*.conf
+
+# attacker tooling stays private
+attack.sh
+pivot.sh
+crypto-sim.sh
+listeners.sh
+
+# raw loot and exports
+loot/
+*.ENCRT
+*.tgz
+*.tar.gz
+wazuh-export*
