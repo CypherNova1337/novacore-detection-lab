@@ -1,5 +1,5 @@
-# JUICE SHOP LAB RUN — PASS 1 (LOUD/'NORMAL')
-2026-12-02T23:28:10Z [START] pass 1 — loud pass, tool-driven
+# JUICE SHOP LAB RUN - PASS 1 (LOUD/'NORMAL')
+2026-12-02T23:28:10Z [START] pass 1 - loud pass, tool-driven
 2026-12-02T23:28:10Z [CONNECT] curl fingerprint of http://10.0.0.100
 HTTP 200 bytes 9984
 2026-12-02T23:28:23Z [SCAN] nmap -p- -sV -sC -T4 --min-rate 1000 10.0.0.100
@@ -177,7 +177,7 @@ body {
 body {
   padding: 80px 102026-12-02T23:29:22Z [END] pass 1 complete
 
-# PASS 2 (QUIET/PASSIVE) — no scanners, human pacing, token reuse
+# PASS 2 (QUIET/PASSIVE) - no scanners, human pacing, token reuse
 2026-12-02T23:40:06Z [PASS2] homepage browse -> HTTP 200 bytes 9984
 2026-12-02T23:40:13Z [PASS2] product search (normal term) -> HTTP 200 bytes 994
 2026-12-02T23:40:22Z [PASS2] read challenges api (known path) -> HTTP 200 bytes 67774
@@ -189,7 +189,7 @@ body {
 2026-12-02T23:41:17Z [PASS2] logout-adjacent page view -> HTTP 200 bytes 9984
 2026-12-02T23:41:27Z [PASS2] END
 
-# PASS 3 (BROWSER-EMULATION) — referer chains, keep-alive, burst+read pacing
+# PASS 3 (BROWSER-EMULATION) - referer chains, keep-alive, burst+read pacing
 2026-12-02T23:45:16Z [PASS3] GET / -> 200 (3242b) referer=-
 2026-12-02T23:45:17Z [PASS3] GET /styles.css -> 200 (157528b) referer=http://10.0.0.100/
 2026-12-02T23:45:18Z [PASS3] GET /polyfills.js -> 200 (34585b) referer=http://10.0.0.100/
