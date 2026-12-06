@@ -1,4 +1,4 @@
-# novacore-detection-lab
+# Novacore Detection Lab
 
 My home detection lab and the experiments I run in it.
 
