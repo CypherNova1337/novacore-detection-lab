@@ -2,7 +2,7 @@
 
 Lab exercise. All patient data is synthetic and all hosts are lab assets.
 
-The investigation sections below were built only from what a defender would have: the Wazuh alerts and the pfSense firewall log. I ran the attack myself, so this isn't a blind investigation. The point was to see how much of the intrusion the monitoring alone could reconstruct. The last section checks it against what actually happened. A blind version, written by someone who didn't run the attack, comes with Run 2.
+The investigation sections below were built only from what a defender would have: the Wazuh alerts and the pfSense firewall log. I ran the attack myself, so this isn't a blind investigation. The point was to see how much of the intrusion the monitoring alone could reconstruct. The last section checks it against what actually happened.
 
 - **Incident ID:** LAB-2026-1206-01
 - **Activity window:** 2026-12-06, 14:01 to 14:05 EST
