@@ -1,0 +1,19 @@
+# Nmap 7.99 scan initiated Wed Dec  2 18:28:23 2026 as: /usr/lib/nmap/nmap --privileged -p- -sV -sC -T4 --min-rate 1000 -oN nmap_full.txt 10.0.0.100
+Nmap scan report for 10.0.0.100
+Host is up (0.0043s latency).
+Not shown: 65533 closed tcp ports (reset)
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.18 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 8c:39:d9:73:d3:9d:20:3a:d5:d2:e3:c1:b0:e4:95:58 (ECDSA)
+|_  256 0d:fc:dc:31:3c:42:df:82:f5:2e:e7:c6:95:ea:3d:f6 (ED25519)
+80/tcp open  http    nginx 1.18.0 (Ubuntu)
+| http-robots.txt: 1 disallowed entry 
+|_/ftp
+|_http-cors: HEAD GET POST PUT DELETE PATCH
+|_http-server-header: nginx/1.18.0 (Ubuntu)
+|_http-title: OWASP Juice Shop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec  2 18:28:37 2026 -- 1 IP address (1 host up) scanned in 14.14 seconds

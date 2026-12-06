@@ -1,0 +1,7 @@
+{
+  "authentication": {
+    "token": "[JWT REDACTED. Payload carried the admin id, email, role admin, an empty totpSecret, and the password as an unsalted MD5 hash]",
+    "bid": 1,
+    "umail": "admin@juice-sh.op"
+  }
+}
