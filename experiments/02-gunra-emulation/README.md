@@ -1,4 +1,4 @@
-# 02: Gunra ransomware emulation
+# Gunra ransomware emulation
 
 Emulating the Linux-relevant tradecraft of the Gunra ransomware group, from joint advisory [AA26-222A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a), against my lab. Then measuring what Wazuh sees, writing the incident report from the SIEM data, tuning, and replaying.
 
