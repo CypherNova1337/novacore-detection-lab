@@ -84,4 +84,4 @@ The predictions were written into the emulation plan before the run. I predicted
 5. **Anti-forensics.** FIM on /var/log and an alert on agent disconnect.
 6. **The SQLi blind spot.** Request body logging on login-class endpoints, or a WAF in front.
 
-Then the blind replay, with tradecraft variations.
+What happened when these were built and the chain was replayed: [Run 2 results](../run2/results.md).

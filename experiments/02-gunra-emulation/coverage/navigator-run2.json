@@ -1,0 +1,226 @@
+{
+  "name": "Gunra emulation - Run 2 (tuned ruleset)",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Same chain after the snoopy decoder, command rules and network rule.",
+  "techniques": [
+    {
+      "techniqueID": "T1190",
+      "score": 1,
+      "color": "#e74c3c",
+      "comment": "Invisible",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1539",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.008",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1087",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1083",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1049",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1133",
+      "score": 3,
+      "color": "#f1c40f",
+      "comment": "Low-signal (level 3, nothing flags it)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1078.003",
+      "score": 3,
+      "color": "#f1c40f",
+      "comment": "Low-signal (level 3, nothing flags it)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.003",
+      "score": 3,
+      "color": "#f1c40f",
+      "comment": "Low-signal (level 3, nothing flags it)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.004",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1005",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1560",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1572",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1048",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1567",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.002",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.003",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1657",
+      "score": 4,
+      "color": "#2ecc71",
+      "comment": "Detected",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#e74c3c",
+      "#e67e22",
+      "#f1c40f",
+      "#2ecc71"
+    ],
+    "minValue": 1,
+    "maxValue": 4
+  },
+  "legendItems": [
+    {
+      "label": "Detected",
+      "color": "#2ecc71"
+    },
+    {
+      "label": "Low-signal (level 3, nothing flags it)",
+      "color": "#f1c40f"
+    },
+    {
+      "label": "Logged, no alert (level 0)",
+      "color": "#e67e22"
+    },
+    {
+      "label": "Invisible",
+      "color": "#e74c3c"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b8f",
+  "selectTechniquesAcrossTactics": true,
+  "hideDisabled": false
+}

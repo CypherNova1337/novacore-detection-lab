@@ -1,0 +1,33 @@
+title: Shell History or System Log Tampering
+id: 4e0b9a8c-c772-484d-bb45-56dcddee71ff
+status: experimental
+description: >
+  Detects deletion of shell history or truncation of system logs. Covers the
+  observable part of AA26-222A (Gunra) defense evasion. Shell builtins such as
+  "history -c" and "unset HISTFILE" do not spawn a process and are not covered.
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+author: Robert Pitts
+date: 2026-12-06
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_hist:
+    CommandLine|contains:
+      - '.bash_history'
+      - 'wtmp'
+  selection_logs:
+    Image|endswith:
+      - '/truncate'
+      - '/shred'
+    CommandLine|contains:
+      - '/var/log'
+  condition: selection_hist or selection_logs
+falsepositives:
+  - Log rotation or cleanup scripts using truncate or shred
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.002
+  - attack.t1070.003

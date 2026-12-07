@@ -11,7 +11,7 @@ Everything here runs on one Proxmox node (novacore) on an isolated network behin
 | # | Experiment | What it tests | Status |
 |---|---|---|---|
 | 01 | [Web detection coverage](experiments/01-web-detection-coverage/) | Three attack passes against OWASP Juice Shop, default Wazuh vs. tuned, blind replay | Done |
-| 02 | [Gunra ransomware emulation](experiments/02-gunra-emulation/) | The Linux-relevant tradecraft from CISA advisory AA26-222A, end to end, against two victims | Run 1 done, Run 2 next |
+| 02 | [Gunra ransomware emulation](experiments/02-gunra-emulation/) | The Linux-relevant tradecraft from CISA advisory AA26-222A, end to end, against two victims. Baseline, then custom detections and a replay | Run 1 and Run 2 done |
 
 ## The lab
 

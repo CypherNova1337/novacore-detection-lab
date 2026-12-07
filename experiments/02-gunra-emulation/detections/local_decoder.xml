@@ -1,0 +1,28 @@
+<!--
+  Snoopy command-execution decoder for Wazuh.
+  Install on the MANAGER at /var/ossec/etc/decoders/local_decoder.xml
+  (decoding happens on the manager, not the agents).
+
+  Snoopy logs every executed command to syslog under the program name "snoopy":
+    [login:USER ssh:(SRCIP SPORT DSTIP DPORT) sid:N tty:... (...) uid:USER(N)/EUSER(N) cwd:DIR]: COMMAND
+  When the command is not run from an SSH session the ssh field is ((undefined)).
+
+  Two child decoders: the first captures the source IP for SSH-run commands, the
+  second handles everything else. Fields extracted: login, srcip, user, cwd, command.
+  Wazuh expresses a PCRE2 pattern as <regex type="pcre2">, not a <pcre2> element.
+-->
+<decoder name="snoopy">
+  <program_name>^snoopy</program_name>
+</decoder>
+
+<decoder name="snoopy-ssh">
+  <parent>snoopy</parent>
+  <regex type="pcre2">^\[login:(\S+) ssh:\((\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}) \d+ \S+ \d+\).*? uid:([^(]+)\(\d+\)/[^ ]+ cwd:([^\]]+)\]: (.+)$</regex>
+  <order>login,srcip,user,cwd,command</order>
+</decoder>
+
+<decoder name="snoopy-local">
+  <parent>snoopy</parent>
+  <regex type="pcre2">^\[login:(\S+) ssh:\([^)]*\).*? uid:([^(]+)\(\d+\)/[^ ]+ cwd:([^\]]+)\]: (.+)$</regex>
+  <order>login,user,cwd,command</order>
+</decoder>

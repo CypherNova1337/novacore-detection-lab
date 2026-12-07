@@ -1,0 +1,31 @@
+title: Host and Network Discovery Commands
+id: 0059e914-7a17-4f46-8699-1078b97e8dfb
+status: experimental
+description: >
+  Detects common host and network enumeration run after access. Emulated from
+  AA26-222A (Gunra) discovery.
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+author: Robert Pitts
+date: 2026-12-06
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/find'
+      - '/ss'
+      - '/netstat'
+      - '/arp'
+      - '/lsof'
+      - '/who'
+      - '/last'
+  condition: selection
+falsepositives:
+  - Monitoring agents and administrators running the same utilities
+level: low
+tags:
+  - attack.discovery
+  - attack.t1083
+  - attack.t1049

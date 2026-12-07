@@ -72,3 +72,5 @@ nginx came back on boot but Juice Shop didn't. It was deployed without a restart
 | 25 | rsyslog folding repeated snoopy lines into "message repeated N times" | Turned off `$RepeatedMsgReduction` on both victims |
 | 26 | pfSense logs reaching Wazuh but not decoding | BSD format has no hostname field. Switched pfSense to RFC 5424 and put rsyslog in front of Wazuh to rewrite it |
 | 27 | C2 and exfil silently failing while ping worked | ufw on Kali was dropping new inbound TCP. Allowed the lab subnets |
+| 28 | Manager wouldn't start after adding the snoopy decoder | A bare `<pcre2>` element isn't valid. Decoders take `<regex type="pcre2">` |
+| 29 | Rules rejected with "Field 'action' is static" | Reserved fields like action and url use their own tags, not `<field name>` |

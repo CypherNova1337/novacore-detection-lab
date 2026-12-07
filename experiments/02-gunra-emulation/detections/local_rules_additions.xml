@@ -1,0 +1,112 @@
+<!--
+  Phase-5 detection rules. Append these <group> blocks to the existing
+  /var/ossec/etc/rules/local_rules.xml on the manager, keeping the Phase-2
+  rules (100001-100008) already there. Re-apply ownership and permissions
+  after editing (see DEPLOY.md), or the manager silently falls back to the
+  default ruleset.
+
+  ID ranges: 100010-100016 snoopy command detections, 100020 network, 100021 web.
+-->
+
+<group name="gunra,local,snoopy,">
+
+  <!-- Base: any snoopy-decoded command. Level 0 so it does not alert by itself;
+       the detections below chain to it. -->
+  <rule id="100010" level="0">
+    <decoded_as>snoopy</decoded_as>
+    <description>Snoopy: command executed.</description>
+  </rule>
+
+  <!-- T1555 / T1003: reading a credential store, SSH key, shadow, or KeePass file -->
+  <rule id="100011" level="12">
+    <if_sid>100010</if_sid>
+    <field name="command">accessctl|shadow|vault|master|id_rsa|kdbx</field>
+    <description>Snoopy: access to credential store or secret file: $(command)</description>
+    <group>credential_access,gunra_T1555,gunra_T1003,</group>
+    <mitre><id>T1555</id><id>T1003.008</id></mitre>
+  </rule>
+
+  <!-- T1083 / T1049: host and network discovery -->
+  <rule id="100012" level="6">
+    <if_sid>100010</if_sid>
+    <field name="command">^find |^ss |^netstat|^ip a|^ip r|^who|^last|^arp|^lsof</field>
+    <description>Snoopy: host or network discovery: $(command)</description>
+    <group>discovery,gunra_T1083,gunra_T1049,</group>
+    <mitre><id>T1083</id><id>T1049</id></mitre>
+  </rule>
+
+  <!-- T1070: clearing history or truncating logs (the parts snoopy can see;
+       history -c and unset HISTFILE are shell builtins and never reach snoopy) -->
+  <rule id="100013" level="12">
+    <if_sid>100010</if_sid>
+    <field name="command">bash_history|truncate|shred|wtmp|/var/log/auth|/var/log/syslog</field>
+    <description>Snoopy: log or shell-history tampering: $(command)</description>
+    <group>defense_evasion,gunra_T1070,</group>
+    <mitre><id>T1070.002</id><id>T1070.003</id></mitre>
+  </rule>
+
+  <!-- T1136 / T1098: account creation or modification -->
+  <rule id="100014" level="10">
+    <if_sid>100010</if_sid>
+    <field name="command">^useradd|^adduser|^usermod|^chpasswd|^passwd |chage </field>
+    <description>Snoopy: account creation or modification: $(command)</description>
+    <group>persistence,gunra_T1136,gunra_T1098,</group>
+    <mitre><id>T1136.001</id><id>T1098</id></mitre>
+  </rule>
+
+  <!-- T1560: staging or archiving data for collection -->
+  <rule id="100015" level="8">
+    <if_sid>100010</if_sid>
+    <field name="command">^tar |^zip |^7z|rclone|^gzip</field>
+    <description>Snoopy: data staging or archiving: $(command)</description>
+    <group>collection,gunra_T1560,</group>
+    <mitre><id>T1560</id></mitre>
+  </rule>
+
+  <!-- T1105 / T1048 / T1572: tool transfer, exfil, or raw-socket C2 by command -->
+  <rule id="100016" level="8">
+    <if_sid>100010</if_sid>
+    <field name="command">/dev/tcp|ftp:|data-binary|ncat|socat</field>
+    <description>Snoopy: possible tool transfer or exfiltration: $(command)</description>
+    <group>exfiltration,command_and_control,gunra_T1105,gunra_T1048,</group>
+    <mitre><id>T1105</id><id>T1048</id><id>T1572</id></mitre>
+  </rule>
+
+</group>
+
+<group name="gunra,local,pfsense,">
+
+  <!-- Turns the level-0 pfSense pass events (rule 87700) into an alert when a
+       records-segment host opens a connection to the VPN peer subnet. This is
+       the single move that makes the tool pull, C2 beacon and both exfils
+       visible instead of logged-and-dropped. -->
+  <rule id="100020" level="10">
+    <if_sid>87700</if_sid>
+    <action>pass</action>
+    <srcip>10.0.0.0/24</srcip>
+    <dstip>10.100.0.0/24</dstip>
+    <description>pfSense: records segment to VPN peer, possible C2 or exfil: $(srcip) to $(dstip)</description>
+    <group>command_and_control,exfiltration,gunra_T1572,gunra_T1041,</group>
+    <mitre><id>T1572</id><id>T1041</id></mitre>
+  </rule>
+
+</group>
+
+<group name="gunra,local,web,">
+
+  <!-- Path-class version of the Phase-2 /api/Users rule (100005). Covers the
+       sibling endpoints the single-path rule missed, e.g.
+       /rest/user/authentication-details. VERIFY the <if_sid> chain below
+       matches the one your Phase-2 web rules use (Experiment 1 used
+       31100,31101,31104,31105,31108,31120,31152,31164). Place next to 100005;
+       it is fine for both to fire on /api/Users, or retire 100005 in favor of this. -->
+  <rule id="100021" level="8">
+    <if_sid>31108,31100,31101,31104,31105</if_sid>
+    <field name="auth_present">1</field>
+    <url>/api/Users|authentication-details|/api/Challenges|/rest/basket|/api/Feedbacks</url>
+    <description>Authenticated access to sensitive API endpoint class: $(url)</description>
+    <group>credential_access,discovery,gunra_T1087,</group>
+    <mitre><id>T1087</id><id>T1213</id></mitre>
+  </rule>
+
+</group>

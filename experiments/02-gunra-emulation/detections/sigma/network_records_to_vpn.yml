@@ -1,0 +1,28 @@
+title: Outbound Connection from Records Segment to VPN Peer
+id: 2cbbfef2-3eb7-46b7-94f3-e5e53a17c977
+status: experimental
+description: >
+  Detects a host in the records segment opening a connection to the VPN peer
+  subnet, the pattern left by the tool download, C2 beacon, and exfiltration in
+  the AA26-222A (Gunra) emulation. Adjust the subnets to your environment.
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+author: Robert Pitts
+date: 2026-12-06
+logsource:
+  category: firewall
+detection:
+  selection:
+    src_ip|cidr: '10.0.0.0/24'
+    dst_ip|cidr: '10.100.0.0/24'
+    action: 'pass'
+  condition: selection
+falsepositives:
+  - Legitimate administration from the VPN subnet initiated outbound by a server
+  - Backup or replication that crosses these segments
+level: high
+tags:
+  - attack.command_and_control
+  - attack.exfiltration
+  - attack.t1572
+  - attack.t1041

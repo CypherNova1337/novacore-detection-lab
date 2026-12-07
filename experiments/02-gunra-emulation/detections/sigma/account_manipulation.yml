@@ -1,0 +1,30 @@
+title: Local Account Creation or Modification
+id: 49f40dc4-f57a-40e3-945b-e6535e4d2548
+status: experimental
+description: >
+  Detects creation or modification of local accounts, including clearing a forced
+  password change. Emulated from AA26-222A (Gunra) persistence and account
+  manipulation.
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a
+author: Robert Pitts
+date: 2026-12-06
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/useradd'
+      - '/adduser'
+      - '/usermod'
+      - '/chpasswd'
+      - '/chage'
+  condition: selection
+falsepositives:
+  - Provisioning and configuration-management tools
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1136.001
+  - attack.t1098

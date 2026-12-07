@@ -10,10 +10,10 @@ Running log for the Gunra build. Credentials, keys and passwords never go in her
 | 1 | Build: Victim-02, Victim-01 additions, exec logging, FIM, pfSense to Wazuh | Done 2026-12-06 |
 | 2 | Pre-flight sensor checks | Done, part of the runbook |
 | 3 | Run 1, baseline, with ground-truth logging | Done 2026-12-06, 14:01 to 14:05 EST |
-| 4 | Score Run 1 | Done |
-| 5 | Detections for the gaps, with logtest cases and a false-positive check | Next |
-| 6 | Blind replay with tradecraft variations | Not started |
-| 7 | Blind incident report, reconciled with ground truth | Not started |
+| 4 | Score Run 1, heatmap and Navigator layer | Done |
+| 5 | Detections for the gaps, Sigma versions, logtest cases | Done 2026-12-06. False-positive pass still owed |
+| 6 | Replay against the new rules | Run 2 done 2026-12-06, 19:17 to 19:20 EST. Tradecraft variations not done yet |
+| 7 | Incident report for Run 2, reconciled with ground truth | Done |
 
 ## Source material
 
@@ -139,6 +139,20 @@ Worked through it: WireGuard handshake fresh, routes fine, pings to every hop fi
 The beacon also used a raw connect with no timeout, so one dropped SYN blocked the whole pivot. Each beacon is now wrapped in `timeout 3` and the tool pull has a 5 second limit.
 
 Both containers were rolled back to clean snapshots before the measured run, since the failed attempt had already gotten partway through.
+
+### Issue 28: decoder rejected a bare `<pcre2>` element and took the manager down
+
+After installing local_decoder.xml, wazuh-logtest returned "Invalid element 'pcre2' for decoder" and the manager wouldn't start (analysisd CRITICAL 1202, configuration error in local_decoder.xml).
+
+A bare `<pcre2>` element isn't valid inside a decoder. Wazuh takes a PCRE2 pattern as `<regex type="pcre2">`. Changed both snoopy child decoders, same pattern and order, re-copied, fixed ownership and permissions, restarted. This is the mirror of issue 12, where pcre2 was wrongly put in a rule. Rule of thumb now: decoders use `<regex type="pcre2">`, rules never take pcre2.
+
+### Issue 29: reserved fields can't be matched with `<field name>` in rules
+
+With the decoder fixed, the manager still refused the rules: "Failure to read rule 100020. Field 'action' is static", then the same for 100021 and `url`.
+
+Wazuh reserves some decoded field names (srcip, dstip, srcport, dstport, protocol, action, url, id, status, srcuser, dstuser and others) and they're matched with their own tags. `<field name="action">` became `<action>pass</action>` and `<field name="url">` became `<url>`. The manager then loaded. Custom fields that aren't reserved, like command, cwd and login, stay as `<field name>`.
+
+What I got wrong at the time: I treated `auth_present` as a custom decoded field too. It isn't decoded at all. It's text in the nginx line, which is why 100005 matches it with `<match>` and why 100021, written with `<field name="auth_present">`, never fired in Run 2.
 
 ### Notes
 
