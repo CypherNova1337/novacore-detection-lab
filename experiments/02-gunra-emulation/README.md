@@ -65,9 +65,9 @@ Same scripted chain, replayed against a snoopy decoder, six command rules, a net
 | Invisible | 6 | 1 |
 | Mixed | 1 | 0 |
 
-- **The credential theft went from a level 3 sudo line to a level 12 alert,** about 70 seconds before the encryption started.
-- **Nothing new was installed.** The commands were already being logged and the firewall connections were already in the SIEM. The work was decoding one and promoting the other.
-- **Still missed:** the SQLi login (needs body logging or a WAF) and one API endpoint whose rule has a bug.
+- The credential theft went from a level 3 sudo line to a level 12 alert, about 70 seconds before the encryption started.
+- Nothing new was installed. The commands were already being logged and the firewall connections were already in the SIEM. The work was decoding one and promoting the other.
+- Still missed: the SQLi login (needs body logging or a WAF) and one API endpoint whose rule has a bug.
 - **Not proven yet:** that the rules are quiet. Run 2 was an idle lab with only the attack in it. Several rules will over-fire on real admin work, and the network rule is scoped to where the attacker sits in this lab. Both are written up in [run2/results.md](run2/results.md).
 
 ![Coverage before and after](coverage/heatmap.png)

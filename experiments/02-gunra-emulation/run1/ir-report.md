@@ -4,9 +4,9 @@ Lab exercise. All patient data is synthetic and all hosts are lab assets.
 
 The investigation sections below were built only from what a defender would have: the Wazuh alerts and the pfSense firewall log. I ran the attack myself, so this isn't a blind investigation. The point was to see how much of the intrusion the monitoring alone could reconstruct. The last section checks it against what actually happened.
 
-- **Incident ID:** LAB-2026-1206-01
-- **Activity window:** 2026-12-06, 14:01 to 14:05 EST
-- **Severity:** High. Records encrypted, backups destroyed, theft of the records likely.
+- Incident ID: LAB-2026-1206-01
+- Activity window: 2026-12-06, 14:01 to 14:05 EST
+- Severity: High. Records encrypted, backups destroyed, theft of the records likely.
 - **Status:** Contained (lab reset from snapshots). Detection work open.
 
 ## Summary
@@ -61,9 +61,9 @@ The first sign is the /api/Users request at 14:01:55. It carried a valid admin t
 
 - **The bypass itself.** nginx doesn't log request bodies, so the login request that produced the token isn't in the record. It's inferred from what came after.
 - **The second API read.** Only /api/Users is covered by a rule. Anything else the token touched isn't in the alerts.
-- **Discovery and staging.** No alerts for looking around either host or for packaging the records. These commands didn't go through sudo.
+- Discovery and staging. No alerts for looking around either host or for packaging the records. These commands didn't go through sudo.
 - **What was taken and how much.** The firewall shows connections to 10.100.0.2 but no byte counts. The records were probably taken, since the uploads came right before the encryption, but the size can't be confirmed.
-- **Shell history clearing.** Nothing recorded.
+- Shell history clearing. Nothing recorded.
 
 The log wiping didn't hide anything. Both truncate commands were recorded before they ran, and everything before them had already been sent to the SIEM.
 

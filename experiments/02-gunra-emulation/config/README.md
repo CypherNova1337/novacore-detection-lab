@@ -43,7 +43,7 @@ if $fromhost-ip == '10.0.0.1' then {
 }
 ```
 
-The built-in RSYSLOG_TraditionalFileFormat doesn't work here. It leaves out the colon after the PID because RFC 5424 tags don't carry one.
+The built-in RSYSLOG_TraditionalFileFormat doesnt work here. It leaves out the colon after the PID because RFC 5424 tags don't carry one.
 
 /etc/logrotate.d/pfsense rotates it daily, keeps 7, compresses.
 

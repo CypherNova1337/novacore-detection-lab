@@ -1,6 +1,6 @@
 # Run 1 results: baseline ruleset
 
-- **Window:** 2026-12-06, 14:01:46 to 14:05:23 EST (19:01:46 to 19:05:23 UTC)
+- Window: 2026-12-06, 14:01:46 to 14:05:23 EST (19:01:46 to 19:05:23 UTC)
 - **Ruleset:** what was already in place from Experiment 01. No new tuning for this run.
 - **Evidence:** [groundtruth-kali.log](evidence/groundtruth-kali.log), [groundtruth-v1.log](evidence/groundtruth-v1.log), [run1-alerts.redacted.jsonl](evidence/run1-alerts.redacted.jsonl) (228 alerts), and the pfSense log for the window.
 

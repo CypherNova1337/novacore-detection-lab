@@ -51,16 +51,16 @@ Pre-flight checks passed:
 ## Victim-01 additions
 
 - CT 102, 10.0.0.100/24 on vmbr1, nesting on
-- **Privileged container.** With nested Docker and AppArmor unconfined, root here is close to root on novacore. No impact steps ever run on Victim-01
+- Privileged container. With nested Docker and AppArmor unconfined, root here is close to root on novacore. No impact steps ever run on Victim-01
 - Snapshot V01-PreGunra taken before any changes
 
 Exec logging is snoopy here too, not auditd. The kernel audit subsystem isn't namespaced, so auditd in a privileged container would register with the host kernel, receive events from the host and every other guest, and load its rules host-wide. That would mix Victim-02 and host activity into Victim-01's logs. Snoopy on both victims keeps the telemetry identical.
 
 Built:
-- **itadmin** account with sudo. Password set to the cracked Juice Shop admin password (scenario assumption)
+- itadmin account with sudo. Password set to the cracked Juice Shop admin password (scenario assumption)
 - Confirmed the admin JWT from the SQLi login carries the admin's password hash in its payload, unsalted MD5. No 2FA on the admin
 - Cracked it on Kali against rockyou with John: under a second on one CPU core. hashcat failed first because Kali had no OpenCL runtime
-- **/opt/accessctl:** master.key (32 random bytes, hex, mode 600), config.ini pointing at the key and vault, vault.enc (AES-256-CBC, PBKDF2, salted) holding host, user and password for backupsvc on Victim-02. Directory mode 700, root only. Built with `read -s` so the password never touched the command line or history
+- /opt/accessctl: master.key (32 random bytes, hex, mode 600), config.ini pointing at the key and vault, vault.enc (AES-256-CBC, PBKDF2, salted) holding host, user and password for backupsvc on Victim-02. Directory mode 700, root only. Built with `read -s` so the password never touched the command line or history
 - End to end: SSH to backupsvc on Victim-02 with the vault's password returned uid backupsvc in group sudo
 - Snoopy confirmed over SSH
 - FIM realtime on /opt/accessctl and the identity files
@@ -157,9 +157,9 @@ What I got wrong at the time: I treated `auth_present` as a custom decoded field
 ### Notes
 
 - **Rootcheck burst.** Every agent restart produces a burst of rule 510 (level 7). Exclude that window when scoring.
-- **FIM compliance tags.** Rule 554 maps to HIPAA 164.312(c)(1) and (c)(2), PCI DSS 11.5 and NIST 800-53 SI.7. The encryption and backup deletion show up as HIPAA integrity events.
+- FIM compliance tags. Rule 554 maps to HIPAA 164.312(c)(1) and (c)(2), PCI DSS 11.5 and NIST 800-53 SI.7. The encryption and backup deletion show up as HIPAA integrity events.
 - **Snoopy format.** `snoopy[pid]: [login:... ssh:(src port dst port) sid:... tty:... uid:... cwd:...]: <command>`. The agent's own rootcheck commands come from cwd /var/ossec with no ssh field. Every SSH login also triggers a root-run MOTD command with no ssh field. Both need filtering.
-- **WireGuard idle drop.** The first packet after the tunnel goes idle can drop until it re-handshakes. Keepalive is 25 seconds.
+- WireGuard idle drop. The first packet after the tunnel goes idle can drop until it re-handshakes. Keepalive is 25 seconds.
 - **Phone paste.** Pasting a one-line install command from a phone split it into three lines and apt ran with no package. Exporting the variables first fixed it.
 
 ## Session log, 2026-12-06
