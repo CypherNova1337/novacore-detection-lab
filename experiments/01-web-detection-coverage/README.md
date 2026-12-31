@@ -112,7 +112,7 @@ What changed matters more than the count. Run 1's alerts were mostly error codes
 
 **Nothing fired on the browser framing.** Not the referer chains, not the `sec-fetch` headers, not the pacing. The emulation worked perfectly and it didn't matter, because the rules weren't looking at how the request was dressed. They were looking at what it asked for. You can make a request look like anything you want and it still has to ask for the file you came to steal.
 
-**The SQLi stayed invisible.** Payload in a body that isn't logged, clean URL, 200, and because it succeeded there's no exception for the error rule to catch. Six passes, two configurations, zero detections. Closing that needs something that sees request bodies: a WAF, or body logging on login endpoints.
+**The SQLi stayed invisible.** Payload in a body that isnt logged, clean URL, 200, and because it succeeded there's no exception for the error rule to catch. Six passes, two configurations, zero detections. Closing that needs something that sees request bodies: a WAF, or body logging on login endpoints.
 
 **Still uncovered:** the 67 KB challenge dump, and /rest/user/authentication-details, which got past the /api/Users rule because that rule names one path instead of a class.
 
@@ -124,7 +124,7 @@ One more: rule 31516 (suspicious URL access) fired in Run 2 and not in Run 1. Th
 
 It's a home lab, the target is deliberately vulnerable, and Run 1 was a default install with no tuning, which nobody should run in production. So this isn't a benchmark of Wazuh. Wazuh did exactly what a signature ruleset over access logs can do, and with better data and a few rules it caught everything those rules covered.
 
-What it does show: a default deployment gives you a dashboard with alerts on it, and those alerts can make you feel covered when the data underneath doesn't support it. Eight alerts looks like working monitoring. Six were the app throwing errors, and the breach happened in the silence.
+What it does show: a default deployment gives you a dashboard with alerts on it, and those alerts can make you feel covered when the data underneath doesnt support it. Eight alerts looks like working monitoring. Six were the app throwing errors, and the breach happened in the silence.
 
 The gap between those two states was a few rules and one more log source. Some events still have no log surface at all under the collection you've chosen, and the only way to find out which ones is to attack the thing yourself and compare what you did to what the dashboard noticed.
 

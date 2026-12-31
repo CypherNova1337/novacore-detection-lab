@@ -4,10 +4,10 @@ Lab exercise. All patient data is synthetic and all hosts are lab assets.
 
 Same intrusion as the [Run 1 report](../run1/ir-report.md), replayed after a round of detection work. Built from the Wazuh alerts and the pfSense log only, then checked against the attack record. I ran the attack, so this isn't blind. It shows how much more of the same intrusion the monitoring can now reconstruct on its own.
 
-- **Incident ID:** LAB-2026-1206-02
+- Incident ID: LAB-2026-1206-02
 - **Activity window:** 2026-12-06, 19:17 to 19:21 EST
-- **Severity:** High. Credential theft, data theft over two channels, backups destroyed, records encrypted.
-- **Status:** Contained (lab reset from snapshots). Two detection gaps open.
+- Severity: High. Credential theft, data theft over two channels, backups destroyed, records encrypted.
+- Status: Contained (lab reset from snapshots). Two detection gaps open.
 
 ## Summary
 
@@ -58,7 +58,7 @@ Same as Run 1. The first sign is a valid admin token on /api/Users with no login
 
 - **The bypass itself.** Still no request bodies in the web logs.
 - **The authentication-details read.** The rule meant to cover it didn't fire.
-- **The size of the theft.** Both uploads are confirmed by command and by connection. The command shows which file went out (`/tmp/.stage/records.tgz`, an archive of /srv/records). The byte count still isn't logged.
+- The size of the theft. Both uploads are confirmed by command and by connection. The command shows which file went out (`/tmp/.stage/records.tgz`, an archive of /srv/records). The byte count still isn't logged.
 
 ## Indicators (lab)
 

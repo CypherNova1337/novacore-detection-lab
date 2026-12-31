@@ -18,9 +18,9 @@ Everything here runs on one Proxmox node (novacore) on an isolated network behin
 - **Hypervisor:** Proxmox VE on a single i5 host
 - **Firewall:** pfSense. Isolated LAN, WireGuard for access, firewall logs fed into the SIEM
 - **SIEM:** Wazuh 4.9.2, single node (manager, indexer, dashboard)
-- **Victim-01:** Ubuntu 22.04 LXC. nginx in front of OWASP Juice Shop in Docker. Web entry point and pivot host
-- **Victim-02:** Ubuntu 22.04 LXC, unprivileged. File server holding synthetic patient records and backups
-- **Attacker:** Kali, coming in over WireGuard
+- Victim-01: Ubuntu 22.04 LXC. nginx in front of OWASP Juice Shop in Docker. Web entry point and pivot host
+- Victim-02: Ubuntu 22.04 LXC, unprivileged. File server holding synthetic patient records and backups
+- Attacker: Kali, coming in over WireGuard
 - **Telemetry:** Wazuh agents on both victims, file integrity monitoring, snoopy exec logging, nginx and Docker logs, pfSense filter logs
 
 Full build notes, network layout and the troubleshooting log are in [lab/](lab/).

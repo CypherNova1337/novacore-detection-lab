@@ -47,7 +47,7 @@ Anything that moves between Victim-01 and Victim-02 stays on vmbr1 and never tou
 | Juice Shop Docker output | yes | n/a |
 | pfSense filter log | via rsyslog on the Wazuh box | same |
 
-Why snoopy and not auditd: the Linux audit subsystem isn't namespaced. auditd won't start in an unprivileged container, and in a privileged one it would register with the host kernel and pull in events from the host and every other guest. Snoopy works the same way on both victims, so results compare cleanly. The tradeoff is that snoopy is userland, and an attacker with root can turn it off.
+Why snoopy and not auditd: the Linux audit subsystem isnt namespaced. auditd won't start in an unprivileged container, and in a privileged one it would register with the host kernel and pull in events from the host and every other guest. Snoopy works the same way on both victims, so results compare cleanly. The tradeoff is that snoopy is userland, and an attacker with root can turn it off.
 
 Config excerpts are in [../experiments/02-gunra-emulation/config/](../experiments/02-gunra-emulation/config/).
 
